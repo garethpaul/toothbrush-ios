@@ -101,7 +101,7 @@ def docs_plan_checks():
     normalized_readme = " ".join(read_text("README.md").split())
     for contract in (
         "Timer XCTest Coverage",
-        "15-test shared XCTest suite",
+        "17-test shared XCTest suite",
         "countdown completion without waiting for a live timer",
         "`0 seconds`, `1 second`, and `120 seconds`",
         "visible label and accessibility value",
@@ -385,6 +385,9 @@ def project_checks():
         "@testable import toothbrush",
         "testHexColorParsesTrimmedHashValue",
         "testHexColorRejectsPartialInput",
+        "testHexColorRejectsShorthandAndOverlongValues",
+        'toColor("#FFF"), UIColor.gray',
+        'toColor("#EA0796EA"), UIColor.gray',
         "testRemainingSecondsUsesMonotonicDeadlineInsteadOfTickCount",
         "let start: TimeInterval = 1_000",
         "let deadline = start + 120",
@@ -401,6 +404,8 @@ def project_checks():
         'countdownLabelText(for: 1), "1 second"',
         'countdownLabelText(for: 120), "120 seconds"',
         "testRemainingSecondsClampsIntervalsLargerThanIntMax",
+        "testRemainingSecondsClampsElapsedDeadlinesToZero",
+        "remainingWholeSeconds(until: 1_000, now: 1_120.6), 0",
         "testRemainingSecondsTreatsInvalidClockValuesAsCompleted",
         "testCompletedCountdownResetsOnlyOnce",
         "testCancelledCountdownIgnoresItsStaleTimerGeneration",

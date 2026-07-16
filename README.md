@@ -98,9 +98,13 @@ The setup commands above are derived from repository files. Legacy mobile, Pytho
 
 ### Timer XCTest Coverage
 
-The shared `toothbrush` scheme contains a 15-test shared XCTest suite. Timer
+The shared `toothbrush` scheme contains a 17-test shared XCTest suite. Timer
 coverage proves countdown completion without waiting for a live timer, including
 running values at the deadline boundary and completed values at and after it.
+Deadline coverage uses a clearly elapsed deadline so the zero clamp is proven by
+a value the unclamped expression could not also return, and hex coverage rejects
+shorthand and overlong values so the six-digit length guard is proven by
+execution rather than by source text alone.
 Label tests require `0 seconds`, `1 second`, and `120 seconds`, and the
 controller test keeps the visible label and accessibility value synchronized.
 

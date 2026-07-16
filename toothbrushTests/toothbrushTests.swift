@@ -29,6 +29,11 @@ final class ToothbrushTests: XCTestCase {
         XCTAssertEqual(toColor("EA0796suffix"), UIColor.gray)
     }
 
+    func testHexColorRejectsShorthandAndOverlongValues() {
+        XCTAssertEqual(toColor("#FFF"), UIColor.gray)
+        XCTAssertEqual(toColor("#EA0796EA"), UIColor.gray)
+    }
+
     func testRemainingSecondsUsesMonotonicDeadlineInsteadOfTickCount() {
         let start: TimeInterval = 1_000
         let deadline = start + 120
@@ -42,6 +47,11 @@ final class ToothbrushTests: XCTestCase {
             remainingWholeSeconds(until: deadline, now: start + 120.1),
             0
         )
+    }
+
+    func testRemainingSecondsClampsElapsedDeadlinesToZero() {
+        XCTAssertEqual(remainingWholeSeconds(until: 1_000, now: 1_120.6), 0)
+        XCTAssertEqual(remainingWholeSeconds(until: 0, now: 5), 0)
     }
 
     func testRemainingSecondsClampsIntervalsLargerThanIntMax() {

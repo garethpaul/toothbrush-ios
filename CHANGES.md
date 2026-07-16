@@ -1,5 +1,36 @@
 # Changes
 
+## 2026-07-16 22:30 - Tests - Made two guards provable by execution
+
+### Summary
+
+Added discriminating XCTest coverage for the `remainingWholeSeconds` zero clamp
+and the six-digit hex length guard. Both guards ship correct; neither was
+provable by the executed suite, and the hex length guard was bound by no layer
+at all. This closes a verification gap rather than fixing a live defect.
+
+### Work completed
+
+- Asserted the zero clamp with a clearly elapsed deadline. The previous
+  `now: start + 120.1` case leaves `-0.1` remaining, and `Int(ceil(-0.1))` is
+  `0`, so it passed with or without the clamp.
+- Asserted the hex length guard with shorthand `#FFF` and overlong `#EA0796EA`
+  values, which parse as valid hex but are not six digits.
+- Registered both test names and their discriminating literals in the static
+  test registry, and synchronized the documented suite size to 17 tests.
+- Added no comment stripper and no new guard text fragment, because an executing
+  fixture already rejects the comment, neuter, and bypass variants that
+  source-text assertions cannot reach.
+
+### Validation
+
+- `/usr/bin/make check` passed from the checkout.
+- Hosted `ubuntu-24.04` and `macos-15` jobs passed, executing 17 tests with 0
+  failures.
+- Measured on hosted Xcode: with the clamp commented out and the length guard
+  deleted, the pre-change suite reported 15 tests, 0 failures, `TEST SUCCEEDED`
+  and the static gate exited 0. The new tests reject both mutations.
+
 ## 2026-06-26 11:38 - Audit - No actionable timer defect found
 
 ### Summary
